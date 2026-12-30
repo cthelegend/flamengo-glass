@@ -1,0 +1,27 @@
+[
+  {
+    "name": "flamengo-glass",
+    "description": "Tema iOS Glass rubro-negro inspirado no Clube de Regatas do Flamengo, com base preta fosca, acentos vermelhos (#E30613), escudo oficial em PNG e alternador de fundo na barra superior.",
+    "preview": "preview.png",
+    "readme": "README.md",
+    "usercss": "user.css",
+    "schemes": "color.ini",
+    "include": [
+      "theme.js"
+    ],
+    "authors": [
+      {
+        "name": "cthelegend",
+        "url": "https://github.com/cthelegend"
+      }
+    ],
+    "tags": [
+      "dark",
+      "glass",
+      "red",
+      "flamengo",
+      "crf",
+      "ios"
+    ]
+  }
+]

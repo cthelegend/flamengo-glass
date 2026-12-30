@@ -1,0 +1,570 @@
+/* ==========================================================================
+   Spicetify Theme: Flamengo — iOS Glass Edition
+   Inspirado no Apple iOS / visionOS Liquid Glass, paleta Rubro-Negra sutil.
+   Sem sombras duplicadas, sem brilho exagerado por botão, sem SVG inline.
+   O escudo em PNG real (assets/flamengo-crest.png) é aplicado pelo theme.js.
+   ========================================================================== */
+
+:root {
+  /* Paleta Flamengo (mais presente e vibrante, ainda elegante) */
+  --crf-red: #e30613;
+  --crf-red-deep: #9e0814;
+  --crf-red-soft: rgba(227, 6, 19, 0.28);
+  --crf-red-ambient: rgba(227, 6, 19, 0.34);
+  --crf-gold: #d4af37;
+
+  /* Materiais iOS Liquid Glass — BASE PRETA limpa */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-bg-hover: rgba(255, 255, 255, 0.1);
+  --glass-bg-strong: rgba(16, 16, 19, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.085);
+  --glass-border-red: rgba(227, 6, 19, 0.28);
+  --glass-border-hover: rgba(255, 255, 255, 0.16);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --glass-blur: blur(28px) saturate(155%);
+
+  /* Geometria */
+  --radius-panel: 20px;
+  --radius-card: 14px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+  --ease-ios: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Tokens Spotify / Encore — elimina o verde do Spotify em TODO o app */
+  --spice-button: var(--crf-red) !important;
+  --spice-button-active: #ff2432 !important;
+  --spice-text: #f5f5f7;
+  --spice-subtext: #a1a1a6;
+  --spice-selected-row: var(--crf-red) !important;
+  --spice-notification: var(--crf-red) !important;
+  --spice-misc: var(--crf-gold) !important;
+
+  --essential-bright-accent: #e30613 !important;
+  --text-bright-accent: #ff2e3d !important;
+  --background-bright-accent: #e30613 !important;
+  --essential-positive: #e30613 !important;
+  --text-positive: #ff2e3d !important;
+  --background-positive: #e30613 !important;
+}
+
+.encore-dark-theme,
+.encore-base-set,
+.encore-bright-accent-set {
+  --essential-bright-accent: #e30613 !important;
+  --text-bright-accent: #ff2e3d !important;
+  --background-bright-accent: #e30613 !important;
+  --essential-positive: #e30613 !important;
+  --text-positive: #ff2e3d !important;
+  --background-positive: #e30613 !important;
+}
+
+/* ==========================================================================
+   Fundo único sólido e limpo (ZERO duplo glow nas bordas da sidebar/player!)
+   ========================================================================== */
+html,
+body,
+.Root {
+  background-color: #070709 !important;
+  color: var(--spice-text) !important;
+}
+
+.Root__top-container {
+  background-color: #070709 !important;
+  background-image: none !important;
+  gap: 8px !important;
+  padding: 8px !important;
+}
+
+/* Remove fundos coloridos aleatórios (ex.: laranja/marrom de capas na Home) */
+.main-home-homeHeader,
+.main-home-content::before,
+.main-topBar-overlay,
+.main-view-container__scroll-node-child > main > section > div:first-child > div[style*="background-color"] {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* ==========================================================================
+   Top Bar / Global Navigation (limpa e translúcida)
+   ========================================================================== */
+.Root__globalNav,
+#global-nav-bar {
+  background: transparent !important;
+  padding: 2px 6px !important;
+}
+
+/* Barra de busca estilo iOS Spotlight — apenas UMA borda (corrige duplicação!) */
+.main-globalNav-searchInputSection {
+  background: var(--glass-bg) !important;
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-specular) !important;
+  border-radius: var(--radius-pill) !important;
+  transition: background-color 0.2s var(--ease-ios), border-color 0.2s var(--ease-ios) !important;
+}
+
+.main-globalNav-searchInputSection:focus-within {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(227, 6, 19, 0.42) !important;
+}
+
+/* Remove borda/fundo/outline branco interno ao focar a barra de pesquisa */
+.main-globalNav-searchInputSection form,
+.main-globalNav-searchInputSection form[role="search"],
+.main-globalNav-searchInputSection input,
+.main-globalNav-searchInputSection [data-testid="search-input"],
+.main-globalNav-searchInputSection .main-globalNav-searchInputContainer,
+form[role="search"],
+form[role="search"] input,
+form[role="search"] *:focus,
+form[role="search"] *:focus-visible {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.main-globalNav-searchInputSection form::after,
+.main-globalNav-searchInputSection form::before,
+.main-globalNav-searchInputSection::after,
+.main-globalNav-searchInputSection::before,
+form[role="search"]::after,
+form[role="search"]::before {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Botões circulares da barra superior — neutros, sem sombra/brilho excessivo */
+.main-globalNav-navLink,
+.main-actionButtons-button,
+.main-userWidget-box {
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: none !important;
+  border-radius: var(--radius-pill) !important;
+  transition: background-color 0.18s var(--ease-ios), border-color 0.18s var(--ease-ios) !important;
+}
+
+.main-globalNav-navLink:hover,
+.main-actionButtons-button:hover,
+.main-userWidget-box:hover {
+  background: var(--glass-bg-hover) !important;
+  border-color: var(--glass-border-hover) !important;
+}
+
+.main-globalNav-navLinkActive {
+  background: rgba(200, 16, 46, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+}
+
+/* Badge discreta CRF com escudo PNG real (injetada via theme.js) */
+.crf-glass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 12px 0 8px;
+  margin-left: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
+  color: rgba(245, 245, 247, 0.92);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  user-select: none;
+  flex-shrink: 0;
+  transition: background-color 0.18s var(--ease-ios), border-color 0.18s var(--ease-ios);
+}
+
+.crf-glass-badge:hover {
+  background: rgba(200, 16, 46, 0.18);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.crf-glass-badge img {
+  width: 19px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+
+/* ==========================================================================
+   Painéis principais: Sidebar, Main View, Right Sidebar (Liquid Glass puro)
+   ========================================================================== */
+.Root__nav-bar,
+.Root__main-view,
+.Root__right-sidebar {
+  border-radius: var(--radius-panel) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-specular) !important;
+  backdrop-filter: var(--glass-blur);
+  overflow: hidden !important;
+}
+
+.Root__nav-bar {
+  background: rgba(14, 14, 17, 0.68) !important;
+}
+
+.main-yourLibraryX-libraryContainer,
+.main-yourLibraryX-entryPoints {
+  background: transparent !important;
+}
+
+.Root__main-view {
+  background: rgba(12, 12, 15, 0.72) !important;
+  position: relative;
+}
+
+/* Escudo PNG real centralizado e maior no fundo */
+.Root__main-view::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  width: 440px;
+  height: 500px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--crf-watermark-opacity, 0.09);
+  background-image: var(--crf-crest-url, none);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.main-topBar-background {
+  background: rgba(14, 14, 17, 0.74) !important;
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border) !important;
+}
+
+/* Right Sidebar (Now Playing + Lyrics) — UM único glow vermelho interno, sem halo duplo */
+.Root__right-sidebar {
+  border-color: var(--glass-border) !important;
+  background-color: #100b0d !important;
+  background-image:
+    radial-gradient(ellipse 90% 38% at 62% 6%, rgba(227, 6, 19, 0.36) 0%, transparent 72%),
+    radial-gradient(ellipse 78% 40% at 68% 68%, rgba(190, 12, 26, 0.24) 0%, transparent 75%) !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+.main-nowPlayingView-section,
+.main-nowPlayingView-lyricsContent,
+.main-nowPlayingView-contextItemInfo {
+  background: rgba(255, 255, 255, 0.045) !important;
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
+  box-shadow: var(--glass-specular) !important;
+  border-radius: var(--radius-card) !important;
+}
+
+.main-nowPlayingView-coverArt {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* ==========================================================================
+   Pílulas de filtro (Tudo, Música, Podcasts, Audiolivros) — CORRIGIDO
+   ========================================================================== */
+.main-home-filterChipsContainer button {
+  border-radius: var(--radius-pill) !important;
+  border: 1px solid var(--glass-border) !important;
+  background: var(--glass-bg) !important;
+  color: rgba(245, 245, 247, 0.9) !important;
+  box-shadow: none !important;
+  transition: background-color 0.18s var(--ease-ios), color 0.18s var(--ease-ios) !important;
+}
+
+.main-home-filterChipsContainer button > span {
+  background: transparent !important;
+  color: inherit !important;
+}
+
+.main-home-filterChipsContainer button:hover {
+  background: var(--glass-bg-hover) !important;
+}
+
+.main-home-filterChipsContainer button[aria-checked="true"],
+.main-home-filterChipsContainer button[aria-pressed="true"],
+.main-home-filterChipsContainer button[data-active="true"] {
+  background: var(--crf-red) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  font-weight: 600 !important;
+}
+
+.main-home-filterChipsContainer button[aria-checked="true"] > span,
+.main-home-filterChipsContainer button[aria-pressed="true"] > span,
+.main-home-filterChipsContainer button[data-active="true"] > span {
+  color: #ffffff !important;
+  background: transparent !important;
+}
+
+/* ==========================================================================
+   Cards de atalho na Home (SEM círculo vermelho bugado!)
+   ========================================================================== */
+.view-homeShortcutsGrid-shortcut {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  box-shadow: none !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  transition: background-color 0.2s var(--ease-ios), border-color 0.2s var(--ease-ios) !important;
+}
+
+.view-homeShortcutsGrid-shortcut:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Não forçar botão de play visível — respeita opacity nativa do Spotify */
+.view-homeShortcutsGrid-PlayButtonContainer button,
+.main-card-PlayButtonContainer button,
+.main-playButton-PlayButton button {
+  box-shadow: none !important;
+}
+
+/* Equalizer animado (substitui o verde do Spotify por vermelho Flamengo!) */
+img[src*="equaliser"],
+img[src*="equalizer"],
+.main-trackList-playingIcon {
+  filter: hue-rotate(218deg) saturate(2.6) brightness(1.05) !important;
+}
+
+/* Botões de play visíveis — vermelho Flamengo limpo */
+.view-homeShortcutsGrid-PlayButtonContainer button > span,
+.main-card-PlayButtonContainer button > span,
+button[data-testid="play-button"] > span {
+  background-color: var(--crf-red) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42) !important;
+}
+
+/* Cards de álbuns / playlists */
+.main-card-card {
+  background: rgba(255, 255, 255, 0.025) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: none !important;
+  transition: background-color 0.22s var(--ease-ios), border-color 0.22s var(--ease-ios) !important;
+}
+
+.main-card-card:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.main-cardImage-imageWrapper,
+.main-cardImage-image {
+  border-radius: 10px !important;
+}
+
+/* ==========================================================================
+   Bottom Player Bar — Dock flutuante iOS Glass (clean e sem glow exagerado)
+   ========================================================================== */
+.Root__now-playing-bar {
+  background: #100f12 !important;
+  backdrop-filter: none !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: none !important;
+  border-radius: var(--radius-panel) !important;
+}
+
+.main-nowPlayingBar-container {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.main-nowPlayingWidget-coverArt .cover-art {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+/* Botão Play/Pause central — vermelho Flamengo FIXO com ícone branco */
+button[data-testid="control-button-playpause"],
+.player-controls__buttons button[data-testid="control-button-playpause"] {
+  background-color: var(--crf-red) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  border-radius: 50% !important;
+  transition: transform 0.16s var(--ease-ios), background-color 0.16s var(--ease-ios) !important;
+}
+
+button[data-testid="control-button-playpause"] > span,
+.player-controls__buttons button[data-testid="control-button-playpause"] > span,
+.player-controls__buttons button[data-testid="control-button-playpause"] .encore-bright-accent-set {
+  background-color: var(--crf-red) !important;
+  color: #ffffff !important;
+}
+
+button[data-testid="control-button-playpause"] svg,
+.player-controls__buttons button[data-testid="control-button-playpause"] svg {
+  fill: #ffffff !important;
+  color: #ffffff !important;
+}
+
+button[data-testid="control-button-playpause"]:hover,
+.player-controls__buttons button[data-testid="control-button-playpause"]:hover {
+  background-color: #f01624 !important;
+  transform: scale(1.06) !important;
+}
+
+/* Botões de play/pause secundários (herói da Home / playlists / cards) */
+button[data-testid="play-button"] > span,
+.main-playButton-PlayButton button > span,
+.main-playButton-button > span {
+  background-color: var(--crf-red) !important;
+  color: #ffffff !important;
+}
+
+button[data-testid="play-button"] svg {
+  fill: #ffffff !important;
+  color: #ffffff !important;
+}
+
+/* Estados ativos sutis em vermelho Flamengo */
+.control-button--active,
+button[aria-checked="true"].control-button,
+button[data-testid="control-button-shuffle"][aria-checked="true"],
+button[data-testid="control-button-repeat"][aria-checked="true"],
+button[data-testid="control-button-repeat"][aria-checked="mixed"] {
+  color: #ff2e3d !important;
+}
+
+.control-button--active::after,
+button[aria-checked="true"].control-button::after {
+  background-color: #ff2e3d !important;
+}
+
+/* Barra de progresso e volume — FIXAMENTE VERMELHA (não só no hover!) */
+.playback-bar,
+.playback-progressbar,
+.volume-bar,
+.progress-bar,
+[data-testid="playback-progressbar"],
+[data-testid="progress-bar"],
+[data-testid="volume-bar"] {
+  --fg-color: #e30613 !important;
+  --bg-color: rgba(255, 255, 255, 0.16) !important;
+  --is-active-fg-color: #ff2432 !important;
+}
+
+.progress-bar__bg,
+[data-testid="progress-bar-background"] {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  border-radius: var(--radius-pill) !important;
+}
+
+.progress-bar__fg,
+.epWhVQ7HGFQIzMq1CcUL,
+[data-testid="progress-bar-background"] > div > div {
+  background-color: #e30613 !important;
+  border-radius: var(--radius-pill) !important;
+  box-shadow: none !important;
+}
+
+.progress-bar__slider,
+[data-testid="progress-bar-slider"] {
+  background-color: #ff2e3d !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* ==========================================================================
+   Listas de músicas, cabeçalhos e menus
+   ========================================================================== */
+.main-trackList-trackListRow {
+  border-radius: var(--radius-sm) !important;
+  transition: background-color 0.15s var(--ease-ios) !important;
+}
+
+.main-trackList-trackListRow:hover {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.main-trackList-trackListRow.main-trackList-selected {
+  background-color: rgba(200, 16, 46, 0.18) !important;
+}
+
+.main-trackList-active .main-trackList-rowTitle {
+  color: #ff4d63 !important;
+}
+
+.main-entityHeader-backgroundColor {
+  background: linear-gradient(
+    180deg,
+    rgba(200, 16, 46, 0.28) 0%,
+    rgba(14, 13, 16, 0.12) 65%,
+    transparent 100%
+  ) !important;
+}
+
+.main-contextMenu-menu {
+  background: rgba(22, 20, 24, 0.84) !important;
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5) !important;
+  border-radius: 14px !important;
+}
+
+.main-contextMenu-menuItemButton:hover {
+  background-color: rgba(255, 255, 255, 0.09) !important;
+  border-radius: 8px !important;
+}
+
+/* Scrollbar discreta */
+.os-scrollbar-handle {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-radius: var(--radius-pill) !important;
+}
+
+.os-scrollbar-handle:hover {
+  background: rgba(200, 16, 46, 0.7) !important;
+}
+
+/* Lyrics fullscreen */
+.lyrics-lyrics-container {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 25%, rgba(200, 16, 46, 0.28) 0%, transparent 72%),
+    #070709 !important;
+}
+
+.lyrics-lyricsContent-lyric.lyrics-lyricsContent-active {
+  color: #ffffff !important;
+}
+
+/* Toast minimalista */
+.crf-toast {
+  position: fixed;
+  bottom: 102px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(22, 20, 24, 0.86);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f5f5f7;
+  font-size: 12px;
+  font-weight: 500;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s var(--ease-ios), transform 0.22s var(--ease-ios);
+}
+
+.crf-toast.crf-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
